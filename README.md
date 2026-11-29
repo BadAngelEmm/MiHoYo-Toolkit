@@ -1,8 +1,8 @@
-# 米哈游官网资料库（miHoYo Archive）
+# 米哈游官网工具（miHoYo Toolkit）
 
 把散落在米哈游各游戏官网的资讯、公告、活动收集到一个可以搜索、筛选、批量离线归档的桌面工具里。
 
-- 免安装：`release/MiHoYoArchive-win64` 整个文件夹拷走就能用，依赖（Electron / Chromium）已包含。
+- 免安装：`release/MiHoYo-Toolkit-win64` 整个文件夹拷走就能用，依赖（Electron / Chromium）已包含。
 - 前端完整：Win11 风格，深浅色跟随系统自动切换，每个游戏有自己的主色、纹理与专属频道。
 - 检索：全局/单游戏关键词搜索、分类、日期范围、排序，全部在本地索引上完成，输入即出结果。
 - 下载：单篇或勾选批量，图文一起落盘（`content.html` / `content.md` / `images/` / `meta.json`）；批量归档有二次确认。
@@ -40,7 +40,7 @@
 
 ## 直接使用
 
-1. 双击 `release/MiHoYoArchive-win64/米哈游官网资料库.exe`。
+1. 双击 `release/MiHoYo-Toolkit-win64/米哈游官网工具.exe`。
 2. 首次打开点「全部资料 → 同步全部官网」（约 15 秒），或进入某个游戏后点「同步官网」。
 3. 数据保存在程序目录的 `data/` 里：`cache/` 是索引，`detail/` 是正文缓存，`downloads/` 是下载归档。换电脑时连同 `data/` 一起拷走即可继续用。
 
@@ -55,7 +55,7 @@ data/downloads/<游戏名>/
     logs/                 每篇的来源清单（日期_标题.json）
 ```
 
-> 目录名是英文的 `MiHoYoArchive-win64`，但放在**含中文的路径下也能启动**——外层 `米哈游官网资料库.exe` 是一个很小的启动器，会带 `--no-sandbox` 拉起 `runtime/` 里的 Electron 内核，绕开 Chromium 在中文路径/受限环境下初始化失败的问题（否则会表现为双击没反应）。请不要把 `runtime` 目录单独拷走。
+> 目录名是英文的 `MiHoYo-Toolkit-win64`，但放在**含中文的路径下也能启动**——外层 `米哈游官网工具.exe` 是一个很小的启动器，会带 `--no-sandbox` 拉起 `runtime/` 里的 Electron 内核，绕开 Chromium 在中文路径/受限环境下初始化失败的问题（否则会表现为双击没反应）。请不要把 `runtime` 目录单独拷走。
 
 > 第一次运行如果 Windows 弹出「已保护你的电脑」，点「更多信息 → 仍要运行」；杀软误报时可把整个文件夹加入信任区。启动异常时查看 `%LOCALAPPDATA%\MihoyoArchive\startup.log`。
 
@@ -84,7 +84,7 @@ node node_modules/electron/install.js   # 下载 Electron 运行时
 npm run sync        # 可选：命令行预同步全部游戏（写入 data/cache）
 npm run build       # Rollup 打包渲染进程 -> dist/
 npm run launcher    # 编译 build/launcher.exe（免安装版外层启动器）
-npm run pack        # 生成 release/MiHoYoArchive-win64（含 exe 图标替换）
+npm run pack        # 生成 release/MiHoYo-Toolkit-win64（含 exe 图标替换）
 npm start           # 开发运行
 npm run smoke -- --smoke=shot.png    # 无头截图（调试用）
 ```
@@ -106,7 +106,7 @@ npm run smoke -- --smoke=shot.png    # 无头截图（调试用）
 # 首次发布
 git init
 git add .
-git commit -m "米哈游官网资料库 v1.0.0"
+git commit -m "米哈游官网工具 v1.0.0"
 git branch -M main
 git remote add origin https://github.com/<你的用户名>/<仓库名>.git
 git push -u origin main
@@ -130,7 +130,7 @@ electron/            主进程
 src/                 React 渲染进程
 build/               图标、启动器源码与编译产物（launcher.cs / launcher.exe）
 scripts/             预同步 / 打包 / 图标生成
-release/             免安装成品（MiHoYoArchive-win64 + zip）
+release/             免安装成品（MiHoYo-Toolkit-win64 + zip）
 ```
 
 ## 已知限制
@@ -144,7 +144,7 @@ release/             免安装成品（MiHoYoArchive-win64 + zip）
 
 - 「打开官网 / 打开文件夹」在个别环境下会被 Windows 的 ShellExecute 拦截，程序会自动改用 `explorer` / `rundll32` 打开；仍失败时会把链接或路径复制到剪贴板并弹提示。
 - 启动或运行异常看 `%LOCALAPPDATA%\MihoyoArchive\startup.log`（不可写时退到程序目录的 `startup.log`）。
-- 程序目录含中文也能启动：外层 `米哈游官网资料库.exe` 是启动器，会带 `--no-sandbox` 拉起 `runtime` 里的内核。
+- 程序目录含中文也能启动：外层 `米哈游官网工具.exe` 是启动器，会带 `--no-sandbox` 拉起 `runtime` 里的内核。
 
 ## 声明
 
