@@ -1,0 +1,16 @@
+node_modules/
+release/
+data/
+shared/frontend/dist/
+apps/full/dist/
+apps/full/build/launcher.exe
+apps/lite-python/web/
+apps/lite-python/runtime/
+apps/lite-python/build/*.exe
+apps/lite-python/build/cache/
+apps/lite-cs/web/
+apps/lite-cs/build/*.exe
+apps/lite-cs/build/roslyn/
+apps/lite-cs/build/cache/
+__pycache__/
+*.log

@@ -1,0 +1,38 @@
+{
+  "name": "mihoyo-toolkit",
+  "productName": "米哈游官网工具",
+  "version": "1.0.0",
+  "description": "米哈游官网工具：完整版 / Python 精简版 / C# 单 exe 版",
+  "main": "apps/full/electron/main.js",
+  "author": "QAQ",
+  "license": "Unlicense",
+  "private": true,
+  "scripts": {
+    "build": "node shared/frontend/build.mjs",
+    "prepare": "node tools/prepare-apps.cjs",
+    "start": "npm run build && npm run prepare && electron .",
+    "pack:full": "npm run build && node tools/prepare-apps.cjs full && node apps/full/scripts/package.cjs",
+    "pack:lite": "node tools/prepare-apps.cjs lite-python && node apps/lite-python/scripts/fetch-python.cjs && node apps/lite-python/scripts/package-lite.cjs",
+    "pack:cs": "node tools/prepare-apps.cjs lite-cs && node apps/lite-cs/scripts/build-cs.cjs && node apps/lite-cs/scripts/package-cs.cjs",
+    "pack:all": "npm run pack:full && npm run pack:lite && npm run pack:cs",
+    "sync": "node apps/full/scripts/sync-cli.cjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-typescript": "^12.3.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.5.0",
+    "resedit": "^3.1.1",
+    "rollup": "^4.68.9",
+    "tslib": "^2.9.1",
+    "typescript": "^5.7.2",
+    "vite": "^7.1.0"
+  }
+}
