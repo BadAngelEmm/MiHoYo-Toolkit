@@ -1,6 +1,6 @@
 {
   "name": "mihoyo-hub",
-  "productName": "米哈游官网资料库",
+  "productName": "米哈游官网工具",
   "version": "1.0.0",
   "description": "米哈游旗下游戏官网资讯聚合、检索与离线归档工具（免安装）",
   "main": "electron/main.js",

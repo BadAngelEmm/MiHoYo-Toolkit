@@ -1,8 +1,8 @@
 'use strict';
 /**
  * 免安装打包：
- *   release/MiHoYoArchive-win64/
- *     米哈游官网资料库.exe        ← 启动器（把内核以 --no-sandbox 拉起，规避中文/受限路径问题）
+ *   release/MiHoYo-Toolkit-win64/
+ *     米哈游官网工具.exe        ← 启动器（把内核以 --no-sandbox 拉起，规避中文/受限路径问题）
  *     runtime/                    ← Electron 内核 + 应用代码
  *     使用说明.txt
  *   启动器与内核的图标用 resedit / csc 写入，纯本地、不依赖 electron-builder。
@@ -14,7 +14,7 @@ const { NtExecutable, NtExecutableResource, Resource, Data } = require('resedit'
 const root = path.join(__dirname, '..');
 const electronDist = path.join(root, 'node_modules', 'electron', 'dist');
 const releaseRoot = path.join(root, 'release');
-const outDir = path.join(releaseRoot, 'MiHoYoArchive-win64');
+const outDir = path.join(releaseRoot, 'MiHoYo-Toolkit-win64');
 const runtimeDir = path.join(outDir, 'runtime');
 const appDir = path.join(runtimeDir, 'resources', 'app');
 const pkgJson = require('../package.json');
@@ -61,11 +61,11 @@ function patchExe(exePath, icoPath, version) {
       vi.setStringValues(
         { lang: 1033, codepage: 1200 },
         {
-          ProductName: '米哈游官网资料库',
-          FileDescription: '米哈游官网资料库',
+          ProductName: '米哈游官网工具',
+          FileDescription: '米哈游官网工具',
           CompanyName: 'QAQ',
           LegalCopyright: '个人使用',
-          OriginalFilename: 'MiHoYoArchive.exe',
+          OriginalFilename: 'MiHoYo-Toolkit.exe',
           InternalName: 'mihoyo-hub',
           ProductVersion: version,
           FileVersion: version,
@@ -107,7 +107,7 @@ function main() {
     JSON.stringify(
       {
         name: 'mihoyo-hub',
-        productName: '米哈游官网资料库',
+        productName: '米哈游官网工具',
         version: pkgJson.version,
         description: '米哈游官网资讯聚合、检索与离线归档',
         main: 'electron/main.js',
@@ -120,20 +120,20 @@ function main() {
   );
 
   console.log('替换内核图标…');
-  const coreExe = path.join(runtimeDir, 'MiHoYoArchive.exe');
+  const coreExe = path.join(runtimeDir, 'MiHoYo-Toolkit.exe');
   fs.renameSync(path.join(runtimeDir, 'electron.exe'), coreExe);
   patchExe(coreExe, path.join(root, 'build', 'icon.ico'), pkgJson.version);
 
   console.log('放置启动器…');
-  fs.copyFileSync(launcherSrc, path.join(outDir, '米哈游官网资料库.exe'));
+  fs.copyFileSync(launcherSrc, path.join(outDir, '米哈游官网工具.exe'));
   fs.copyFileSync(path.join(root, 'build', 'icon.png'), path.join(outDir, 'icon.png'));
   fs.copyFileSync(path.join(root, 'LICENSE'), path.join(outDir, 'LICENSE.txt'));
   fs.copyFileSync(path.join(root, 'README.md'), path.join(outDir, 'README.txt'));
 
-  const readme = `米哈游官网资料库 v${pkgJson.version}
+  const readme = `米哈游官网工具 v${pkgJson.version}
 =====================================
 
-免安装：把整个文件夹放到任意位置（含中文、空格的路径也可以），双击「米哈游官网资料库.exe」即可。
+免安装：把整个文件夹放到任意位置（含中文、空格的路径也可以），双击「米哈游官网工具.exe」即可。
 （这个 exe 是启动器，真正的主程序在 runtime 目录里，请勿分开拷贝。）
 
 · 第一次使用：进入某个游戏后点「同步官网」，或点「全部资料」→「同步全部官网」，约 10~15 秒。

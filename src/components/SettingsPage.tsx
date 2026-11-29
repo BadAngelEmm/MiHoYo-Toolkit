@@ -155,7 +155,7 @@ export function SettingsPage({
       <div className="settings-group about">
         <h2>关于</h2>
         <p>
-          米哈游官网资料库 v{version}
+          米哈游官网工具 v{version}
           {electronVersion ? ` · Electron ${electronVersion}` : ''}
         </p>
         <p className="hint">

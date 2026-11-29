@@ -48,7 +48,7 @@ const bundle = await rollup({
 await bundle.write({
   file: path.join(assets, 'app.js'),
   format: 'iife',
-  name: 'MihoyoArchive',
+  name: 'MihoyoTeamToolkit',
   sourcemap: false,
   inlineDynamicImports: true,
 });
@@ -62,7 +62,7 @@ const html = `<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'" />
-    <title>米哈游官网资料库</title>
+    <title>米哈游官网工具</title>
     <link rel="stylesheet" href="./assets/app.css" />
   </head>
   <body>

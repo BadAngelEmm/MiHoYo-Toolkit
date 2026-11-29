@@ -629,7 +629,7 @@ export default function App() {
     return (
       <div className="boot-loading">
         <span className="spinner big" />
-        <p>正在准备资料库…</p>
+        <p>正在准备内容…</p>
       </div>
     );
   }

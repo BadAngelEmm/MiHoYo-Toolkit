@@ -954,7 +954,7 @@ function registerIpc() {
 
   ipcMain.handle('app:relaunchAdmin', async () => {
     const exe = process.env.PORTABLE_EXECUTABLE_DIR
-      ? path.join(process.env.PORTABLE_EXECUTABLE_DIR, '米哈游官网资料库.exe')
+      ? path.join(process.env.PORTABLE_EXECUTABLE_DIR, '米哈游官网工具.exe')
       : process.execPath;
     const cmd = `Start-Process -FilePath '${exe.replace(/'/g, "''")}' -Verb RunAs`;
     try {

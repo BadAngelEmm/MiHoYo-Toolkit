@@ -56,8 +56,8 @@ export function Sidebar({ games, stats, view, onSelect, total, downloading, vers
           <span />
         </div>
         <div className="brand-text">
-          <strong>米哈游官网资料库</strong>
-          <small>miHoYo Archive</small>
+          <strong>米哈游官网工具</strong>
+          <small>MIHOYO TOOLKIT</small>
         </div>
       </div>
 

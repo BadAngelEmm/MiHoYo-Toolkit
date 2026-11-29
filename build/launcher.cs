@@ -11,13 +11,13 @@ internal static class Launcher
     private static void Main(string[] args)
     {
         string dir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
-        string exe = Path.Combine(dir, "runtime", "MiHoYoArchive.exe");
+        string exe = Path.Combine(dir, "runtime", "MiHoYo-Toolkit.exe");
 
         if (!File.Exists(exe))
         {
             MessageBox.Show(
                 "找不到运行时文件：\n" + exe + "\n\n请确认整个文件夹已完整解压，不要只拷 exe。",
-                "米哈游官网资料库",
+                "米哈游官网工具",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
             return;
@@ -43,7 +43,7 @@ internal static class Launcher
         {
             MessageBox.Show(
                 "启动失败：" + ex.Message,
-                "米哈游官网资料库",
+                "米哈游官网工具",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
         }

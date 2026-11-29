@@ -41,9 +41,9 @@ export function GameHero({ game, total, syncedAt, syncing, progressText, onSync,
       <div className="hero-inner">
         <div className="hero-eyebrow">
           <span className="dot" />
-          {game ? game.en : 'ALL GAMES · OFFICIAL ARCHIVE'}
+          {game ? game.en : 'ALL GAMES · MIHOYO TOOLKIT'}
         </div>
-        <h1>{game ? game.name : '全站资料库'}</h1>
+        <h1>{game ? game.name : '全站内容'}</h1>
         <p>
           {game
             ? game.tagline
